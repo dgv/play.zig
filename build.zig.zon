@@ -24,13 +24,13 @@
             .url = "git+https://codeberg.org/dgv/ziglyph?ref=master#d9c23640b85b37eeea919d84efb892dbed6c3c8f",
             .hash = "ziglyph-0.11.3-o3ARBKTuHwARGJBNZfNXfZsxxS1wCEbI745rgjYnyk4c",
         },
-        .string = .{
-            .url = "git+https://github.com/dgv/zig-string?ref=master#494ac0e37c40b3c2fa685fb06fd913da7a59aa67",
-            .hash = "string-0.9.1-HwYWjIWVAAAJdD5KbXyWX6QAaKXxrxlX7yfrz8lJp27F",
-        },
         .s3db = .{
             .url = "git+https://github.com/dgv/s3db.zig?ref=master#6f48480695288a485d0af26624e5f04abf7bcb22",
             .hash = "s3db-0.1.65-27KFb-YaAAAgd0F8pJ3yJtRe058EaDbWY4EkJt6iUT2E",
+        },
+        .zig_string = .{
+            .url = "git+https://github.com/JakubSzark/zig-string?ref=master#f6f9e5dc7c5c45a72473de245a0e6958ef2bf913",
+            .hash = "zig_string-0.10.0-6dpLWpuVAADZJB6sW8ig4uIMqhhgOYWI8lgXWBWL-F-B",
         },
     },
     .paths = .{
