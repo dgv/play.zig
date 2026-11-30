@@ -18,12 +18,6 @@ pub fn build(b: *std.Build) !void {
         .target = target,
         .optimize = optimize,
     });
-    exe.root_module.addImport("s3db", b.dependency("s3db", .{
-        .target = target,
-        .optimize = optimize,
-    }).module("s3db"));
-    exe.root_module.addImport("tmpfile", b.dependency("tmpfile", .{}).module("tmpfile"));
-    exe.root_module.addImport("zcmd", b.dependency("zcmd", .{}).module("zcmd"));
     exe.root_module.addImport("string", b.dependency("zig_string", .{}).module("string"));
     exe.root_module.addImport("ziglyph", b.dependency("ziglyph", .{}).module("ziglyph"));
     exe.root_module.addImport("zmpl", b.dependency("zmpl", .{
