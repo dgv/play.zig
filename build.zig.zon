@@ -12,17 +12,10 @@
             .url = "git+https://github.com/jetzig-framework/zmpl?ref=master#764689abcce753c623e1172a9edad719072ade74",
             .hash = "zmpl-0.0.1-SYFGBh60AwBr_jPLAgspJij5Q3WDsqcrxssGbmh78I1k",
         },
-        .ziglyph = .{
-            .url = "git+https://codeberg.org/dgv/ziglyph?ref=master#d9c23640b85b37eeea919d84efb892dbed6c3c8f",
-            .hash = "ziglyph-0.11.3-o3ARBKTuHwARGJBNZfNXfZsxxS1wCEbI745rgjYnyk4c",
-        },
-        .zig_string = .{
-            .url = "git+https://github.com/JakubSzark/zig-string?ref=master#f6f9e5dc7c5c45a72473de245a0e6958ef2bf913",
-            .hash = "zig_string-0.10.0-6dpLWpuVAADZJB6sW8ig4uIMqhhgOYWI8lgXWBWL-F-B",
-        },
     },
     .paths = .{
         "static",
+        "tools",
         "build.zig",
         "build.zig.zon",
         "play.zig",

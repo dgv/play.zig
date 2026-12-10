@@ -1,25 +1,20 @@
 # play.zig
 [![zig version](https://img.shields.io/badge/0.17.1-orange?style=flat&logo=zig&label=Zig&color=%23eba742)](https://ziglang.org/download/)
-[![zon deps](https://img.shields.io/badge/deps%20-4-orange?color=%23eba742)](https://github.com/dgv/play.zig/blob/main/build.zig.zon)
+[![zon deps](https://img.shields.io/badge/deps%20-2-orange?color=%23eba742)](https://github.com/dgv/play.zig/blob/main/build.zig.zon)
 [![build](https://github.com/dgv/play.zig/actions/workflows/build.yml/badge.svg)](https://github.com/dgv/play.zig/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ![play.zig](https://github.com/dgv/play.zig/blob/main/screenshot.png)
 
-play.zig is just another Zig playground, actually an adaptation wrapping Zig for compilation and format code from my old [go-vim](https://github.com/dgv/go-vim) (Go Playground)...
-
-Following considerations when you use it:
-
-- Running at last Zig stable version.
-- 5s timeout by default.
-- if firejail is installed networking is sandboxed.
-- code snippets for sharing are stored using sqlite.
+play.zig is just another Zig playground. The UI is the classic Go-playground
+style (CodeMirror + Run/Format/Share); **code runs in your browser** via
+`zig.wasm` (WASI, ported from [zigtools/playground](https://github.com/zigtools/playground)).
 
 ### Motivation
 
 During my learning I miss some place to run [ziglings](https://codeberg.org/ziglings/exercises/) or share code quickly, so here we go. Another playgrounds implementations:
 
-- [playground from zigtools](https://github.com/zigtools/playground): nice, but weird highlighting, no fmt.
+- [playground from zigtools](https://github.com/zigtools/playground): nice, but weird highlighting, no fmt or share.
 - [zig-play](https://github.com/gsquire/zig-play): slow, no share option.
 
 Related:
@@ -44,7 +39,5 @@ zig build run
 ```
 ADDR Binding Address (default: 0.0.0.0)
 PORT port binding number (defult: 8080)
-AWS_ENDPOINT_URL_S3 endpoint of s3 to persist sqlite database (default: "")
-AWS_BUCKET_NAME_S3 bucket name of s3 to persist sqlite database (default: "play-zig")
+DB_PATH sqlite file for shared snippets (default: "snippets.db")
 ```
-_Note: regarding s3 persistence credentials variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION and include project dir on LD_LIBRARY_PATH) must be set to work properly._

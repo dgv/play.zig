@@ -5,6 +5,7 @@ pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
     const templates_paths = try zmpl_build.templatesPaths(
+        b.graph.io,
         b.allocator,
         &.{
             .{ .prefix = "", .path = &.{
@@ -14,12 +15,14 @@ pub fn build(b: *std.Build) !void {
     );
     const exe = b.addExecutable(.{
         .name = "play-zig",
-        .root_source_file = b.path("play.zig"),
-        .target = target,
-        .optimize = optimize,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("play.zig"),
+            .target = target,
+            .optimize = optimize,
+        }),
     });
-    exe.root_module.addImport("string", b.dependency("zig_string", .{}).module("string"));
-    exe.root_module.addImport("ziglyph", b.dependency("ziglyph", .{}).module("ziglyph"));
+    exe.root_module.link_libc = true;
+    exe.root_module.linkSystemLibrary("sqlite3", .{});
     exe.root_module.addImport("zmpl", b.dependency("zmpl", .{
         .target = target,
         .optimize = optimize,
@@ -34,9 +37,6 @@ pub fn build(b: *std.Build) !void {
     const run_cmd = b.addRunArtifact(exe);
     run_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
     const run_step = b.step("run", "Run the app");
     run_step.dependOn(&run_cmd.step);
 }

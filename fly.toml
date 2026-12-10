@@ -1,5 +1,5 @@
 app = "zig"
-primary_region = "mia"
+primary_region = "iad"
 kill_signal = "SIGINT"
 kill_timeout = "5s"
 
@@ -16,3 +16,8 @@ port = 443
 interval = "15s"
 timeout = "2s"
 grace_period = "1s"
+
+[mounts]
+source = "playzig"
+destination = "/data"
+initial_size = "1gb"

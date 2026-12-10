@@ -288,12 +288,12 @@ function PlaygroundOutput(el) {
       lineHighlight(error);
       output.empty().addClass("error").text(error);
     }
-    function loading() {
+    function loading(msg) {
       if (running) running.Kill();
-      output.removeClass("error").text("Waiting for remote server...");
+      output.removeClass("error").text(msg);
     }
     function run() {
-      loading();
+      loading("Compiling...");
       running = transport.Run(
         body(),
         highlightOutput(PlaygroundOutput(output[0])),
@@ -301,7 +301,7 @@ function PlaygroundOutput(el) {
     }
 
     function fmt() {
-      loading();
+      loading("Formatting...");
       var data = { body: body() };
       if ($(opts.fmtImportEl).is(":checked")) {
         data["imports"] = "true";

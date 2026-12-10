@@ -11,6 +11,8 @@
       integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44="
       crossorigin="anonymous"></script>
     <script src="/static/playground.js"></script>
+    <script src="/static/wasm-loader.js" defer></script>
+    <script src="/static/wasm/zls-client.js" defer></script>
     <link rel="icon" href=/static/favicon.ico>
     <link rel="shortcut icon" href=/static/favicon.svg>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js" integrity="sha512-6cPYokihlrofMNApz7OXVQNObWjLiKGIBBb7+UB+AuMiRCLKmFKgrwms21sHq3bdFFZWpfHYRJBJvMFMPj1S9g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -45,7 +47,11 @@
                 shareEl: "#share",
                 shareURLEl: "#shareURL",
                 enableHistory: true,
+                transport: (window.WasmTransport ? new window.WasmTransport() : undefined),
             });
+            if (window.ZlsClient) {
+                try { window.ZlsClient.init(code); } catch (e) { console.debug("zls disabled", e); }
+            }
 
             $(function(){
               // bind change event to select

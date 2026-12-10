@@ -62,8 +62,28 @@ a {
     !important;
 }
 
-.CodeMirror .errLine {
-    background: #494b42 !important;
+/* Dark theme (mbo) line highlights: keep them subtle so light text
+   stays readable on the #2c2c2c editor background. These override the
+   CDN mbo theme (which loads after this file, hence !important). */
+.cm-s-mbo .CodeMirror-activeline-background {
+    background: #373832 !important;
+}
+
+.cm-s-mbo div.CodeMirror-selected {
+    background: #4d4d4d !important;
+}
+
+.cm-s-mbo .CodeMirror-line::selection,
+.cm-s-mbo .CodeMirror-line > span::selection,
+.cm-s-mbo .CodeMirror-line > span > span::selection,
+.cm-s-mbo .CodeMirror-line::-moz-selection,
+.cm-s-mbo .CodeMirror-line > span::-moz-selection,
+.cm-s-mbo .CodeMirror-line > span > span::-moz-selection {
+    background: #4d4d4d !important;
+}
+
+.cm-s-mbo .errLine {
+    background: #424242 !important;
 }
 
 #code,

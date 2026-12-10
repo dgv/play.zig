@@ -1,7 +1,13 @@
 .zig-cache/
 zig-out/
+zig-pkg/
 ziglings/
 .DS_Store
 snippets.db
 play-zig
 s3db.*
+# Browser toolchain blobs are fetched, not committed (see tools/fetch-wasm.sh)
+/static/wasm/*.wasm
+/static/wasm/*.o
+/static/wasm/*.tar.gz
+/static/wasm/SHA256SUMS

@@ -67,14 +67,38 @@
 .cm-s-light .CodeMirror-matchingbracket{
     color:#000!important
 }
-.CodeMirror .errLine {
+.cm-s-light .errLine {
     background: #d3d3d3 !important;
 }
+.CodeMirror-hints.light,
+.CodeMirror-hints.mbo{
+    font-family:Menlo, Courier New, monospace;
+    font-size:11pt
+}
 .CodeMirror-hints.light{
-    color:#616569;
-    background-color:#ebf3fd!important
+    color:#000;
+    background-color:#fff!important;
+    border:1px solid silver!important
+}
+.CodeMirror-hints.light .CodeMirror-hint{
+    color:#000
 }
 .CodeMirror-hints.light .CodeMirror-hint-active{
-    background-color:#a2b8c9!important;
-    color:#5c6065!important
+    background-color:#ddd!important;
+    color:#000!important
+}
+/* Dark scheme: the addon tags the popup with the editor theme name
+   ("CodeMirror-hints mbo"), mirroring the rules above. Colors match
+   the mbo editor theme (see cdnjs codemirror theme/mbo). */
+.CodeMirror-hints.mbo{
+    color:#ffffec;
+    background-color:#2c2c2c!important;
+    border:1px solid #4e4e4e!important
+}
+.CodeMirror-hints.mbo .CodeMirror-hint{
+    color:#ffffec
+}
+.CodeMirror-hints.mbo .CodeMirror-hint-active{
+    background-color:#716c62!important;
+    color:#ffffec!important
 }
